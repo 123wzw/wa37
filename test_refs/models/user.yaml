@@ -1,0 +1,23 @@
+type: object
+properties:
+  id:
+    type: string
+    format: uuid
+    description: 用户唯一标识
+    example: "550e8400-e29b-41d4-a716-446655440000"
+  name:
+    type: string
+    description: 用户姓名
+    example: "张三"
+  email:
+    type: string
+    format: email
+    description: 用户邮箱
+    example: "zhangsan@example.com"
+  createdAt:
+    type: string
+    format: date-time
+    description: 创建时间
+required:
+  - name
+  - email

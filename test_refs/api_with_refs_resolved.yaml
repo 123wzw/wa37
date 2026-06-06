@@ -1,0 +1,75 @@
+openapi: "3.0.0"
+info:
+  title: 用户管理API（含本地引用）
+  version: 1.0.0
+  description: 测试本地文件引用解析功能
+paths:
+  /users:
+    get:
+      summary: 获取用户列表
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+          description: 页码
+          example: 1
+      responses:
+        '200':
+          description: 成功返回用户列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: './models/user.yaml'
+        '500':
+          description: 服务器错误
+          content:
+            application/json:
+              schema:
+                $ref: './models/error.yaml'
+    post:
+      summary: 创建用户
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './models/user.yaml'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: './models/user.yaml'
+        '400':
+          description: 请求参数错误
+          content:
+            application/json:
+              schema:
+                $ref: './models/error.yaml'
+  /users/{id}:
+    get:
+      summary: 获取单个用户
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: 用户ID
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: './models/user.yaml'
+        '404':
+          description: 未找到
+          content:
+            application/json:
+              schema:
+                $ref: './models/error.yaml'
